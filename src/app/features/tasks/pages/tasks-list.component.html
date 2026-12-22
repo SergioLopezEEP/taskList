@@ -1,0 +1,69 @@
+<div class="container">
+  <header>
+    <h1>Gestión de Tareas</h1>
+  </header>
+
+  <app-task-summary [summary]="summary()"></app-task-summary>
+
+  <div class="filters-section">
+    <h2>Filtros y Ordenación</h2>
+    <form [formGroup]="filtersForm" class="filters-form">
+      <div class="form-group">
+        <input
+          type="text"
+          placeholder="Buscar por título..."
+          formControlName="searchText"
+          class="search-input"
+        />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="status">Estado:</label>
+          <select id="status" formControlName="status" class="select">
+            <option value="">Todos</option>
+            <option value="pending">Pendiente</option>
+            <option value="in_progress">En Progreso</option>
+            <option value="done">Completada</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="priority">Prioridad:</label>
+          <select id="priority" formControlName="priority" class="select">
+            <option value="">Todas</option>
+            <option value="low">Baja</option>
+            <option value="medium">Media</option>
+            <option value="high">Alta</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="sortBy">Ordenar por:</label>
+          <select id="sortBy" formControlName="sortBy" class="select">
+            <option value="dueDate">Fecha de vencimiento</option>
+            <option value="priority">Prioridad</option>
+          </select>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="tasks-section">
+    <h2>Tareas</h2>
+    <button (click)="toggleNewTaskForm()" class="btn btn-primary">
+      {{ showNewTaskForm() ? 'Cancelar' : '+ Nueva Tarea' }}
+    </button>
+
+    <app-task-form
+      *ngIf="showNewTaskForm()"
+      (taskCreated)="onTaskCreated($event)"
+    ></app-task-form>
+
+    <app-task-list
+      [tasks]="filteredAndSortedTasks()"
+      (statusChanged)="onStatusChanged($event)"
+      (taskDeleted)="onTaskDeleted($event)"
+    ></app-task-list>
+  </div>
+</div>

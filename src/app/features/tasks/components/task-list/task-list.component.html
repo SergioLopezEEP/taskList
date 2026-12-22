@@ -1,0 +1,59 @@
+<div class="tasks-list">
+  <div *ngIf="tasks.length === 0" class="empty-state">
+    <p>No hay tareas que mostrar</p>
+  </div>
+
+  <div *ngFor="let task of tasks" class="task-card" [ngClass]="'priority-' + task.priority + ' status-' + task.status">
+    <div class="task-header">
+      <h3>
+        <a [routerLink]="['/tasks', task.id]">{{ task.title }}</a>
+      </h3>
+      <span class="priority-badge" [ngClass]="'priority-' + task.priority">
+        {{ getPriorityLabel(task.priority) }}
+      </span>
+    </div>
+
+    <p class="description">{{ task.description }}</p>
+
+    <div class="task-meta">
+      <span class="status-badge" [ngClass]="'status-' + task.status">
+        {{ getStatusLabel(task.status) }}
+      </span>
+      <span class="due-date" [ngClass]="{ 'overdue': isOverdue(task) }">
+        {{ formatDate(task.dueDate) }}
+        <span *ngIf="isOverdue(task) && task.status !== 'done'" class="overdue-label">
+          (Vencida)
+        </span>
+      </span>
+    </div>
+
+    <div class="task-actions">
+      <select
+        [value]="task.status"
+        (change)="onStatusChange($event, task.id)"
+        class="status-select"
+        aria-label="Cambiar estado de la tarea"
+      >
+        <option value="pending">Pendiente</option>
+        <option value="in_progress">En Progreso</option>
+        <option value="done">Completada</option>
+      </select>
+
+      <button
+        (click)="onDelete(task.id)"
+        class="btn btn-danger"
+        aria-label="Eliminar tarea"
+      >
+        Eliminar
+      </button>
+
+      <a
+        [routerLink]="['/tasks', task.id, 'edit']"
+        class="btn btn-secondary"
+        aria-label="Editar tarea"
+      >
+        Editar
+      </a>
+    </div>
+  </div>
+</div>

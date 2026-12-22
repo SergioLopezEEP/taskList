@@ -1,0 +1,86 @@
+<div class="container">
+  <div *ngIf="task && taskForm">
+    <div class="back-button">
+      <a [routerLink]="['/tasks', task.id]">← Volver a Detalle</a>
+    </div>
+
+    <div class="form-container">
+      <h1>Editar Tarea</h1>
+      <form [formGroup]="taskForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label for="title">Título *</label>
+          <input
+            id="title"
+            type="text"
+            formControlName="title"
+            class="form-control"
+          />
+          <span *ngIf="getFieldError('title')" class="error-message">
+            {{ getFieldError('title') }}
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Descripción</label>
+          <textarea
+            id="description"
+            formControlName="description"
+            class="form-control"
+            rows="4"
+          ></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="priority">Prioridad *</label>
+            <select id="priority" formControlName="priority" class="form-control">
+              <option value="low">Baja</option>
+              <option value="medium">Media</option>
+              <option value="high">Alta</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="status">Estado</label>
+            <select id="status" formControlName="status" class="form-control">
+              <option value="pending">Pendiente</option>
+              <option value="in_progress">En Progreso</option>
+              <option value="done">Completada</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="dueDate">Fecha de vencimiento *</label>
+          <input
+            id="dueDate"
+            type="date"
+            formControlName="dueDate"
+            class="form-control"
+          />
+          <span *ngIf="getFieldError('dueDate')" class="error-message">
+            {{ getFieldError('dueDate') }}
+          </span>
+        </div>
+
+        <div class="form-actions">
+          <button
+            type="submit"
+            [disabled]="taskForm.invalid"
+            class="btn btn-primary"
+          >
+            Guardar Cambios
+          </button>
+          <a [routerLink]="['/tasks', task.id]" class="btn btn-secondary">
+            Cancelar
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div *ngIf="!task" class="not-found">
+    <p>Tarea no encontrada</p>
+    <a routerLink="/tasks" class="btn btn-primary">Volver a Tareas</a>
+  </div>
+</div>

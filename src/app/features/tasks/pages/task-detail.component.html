@@ -1,0 +1,72 @@
+<div class="container">
+  <div *ngIf="task">
+    <div class="back-button">
+      <a routerLink="/tasks">← Volver a Tareas</a>
+    </div>
+
+    <div class="task-detail-card">
+      <div class="task-header">
+        <h1>{{ task.title }}</h1>
+        <span class="priority-badge" [ngClass]="'priority-' + task.priority">
+          {{ getPriorityLabel(task.priority) }}
+        </span>
+      </div>
+
+      <div class="task-status">
+        <span class="status-badge" [ngClass]="'status-' + task.status">
+          {{ getStatusLabel(task.status) }}
+        </span>
+      </div>
+
+      <div class="task-content">
+        <div class="detail-section">
+          <h3>Descripción</h3>
+          <p>{{ task.description || 'No hay descripción' }}</p>
+        </div>
+
+        <div class="detail-row">
+          <div class="detail-section">
+            <h3>Fecha de Vencimiento</h3>
+            <p [ngClass]="{ 'overdue': isOverdue() }">
+              {{ formatDate(task.dueDate) }}
+              <span *ngIf="isOverdue() && task.status !== 'done'" class="overdue-label">
+                (Vencida)
+              </span>
+            </p>
+          </div>
+
+          <div class="detail-section">
+            <h3>Prioridad</h3>
+            <p>{{ getPriorityLabel(task.priority) }}</p>
+          </div>
+        </div>
+
+        <div class="detail-row">
+          <div class="detail-section">
+            <h3>Creada</h3>
+            <p>{{ formatDateTime(task.createdAt) }}</p>
+          </div>
+
+          <div class="detail-section">
+            <h3>Última Actualización</h3>
+            <p>{{ formatDateTime(task.updatedAt) }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-actions">
+        <a [routerLink]="['/tasks', task.id, 'edit']" class="btn btn-primary">
+          Editar Tarea
+        </a>
+        <a routerLink="/tasks" class="btn btn-secondary">
+          Volver al Listado
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!task" class="not-found">
+    <p>Tarea no encontrada</p>
+    <a routerLink="/tasks" class="btn btn-primary">Volver a Tareas</a>
+  </div>
+</div>
